@@ -1,6 +1,5 @@
 /* ==========================================================
    CENTRAL DATA FILE — edit this file to update the website.
-   Products, free assets and tools will be added here later.
    ========================================================== */
 
 const SITE = {
@@ -12,3 +11,50 @@ const SITE = {
     { name: "Trakteer", url: "https://trakteer.id/jonathan_efraim" }
   ]
 };
+
+/* ----------------------------------------------------------
+   PRODUCTS (LUTs)
+   To add a new LUT: copy one whole { ... } block, paste it
+   below the last one (add a comma between blocks), then edit.
+   - id: short name used in the link (lowercase, no spaces)
+   - featured: true = also show on the Home page
+   - priceOld: crossed-out price (leave "" for none)
+   - kofi: leave "" until the Ko-fi link is ready
+   ---------------------------------------------------------- */
+const PRODUCTS = [
+  {
+    id: "retro-film",
+    featured: true,
+    category: "Apple Log LUT",
+    name: "Jojo Jeje's Retro Film LUT",
+    image: "assets/images/products/retro-film.webp",
+    imageSmall: "assets/images/products/retro-film-sm.webp",
+    price: "Rp49.000",
+    priceOld: "Rp99.000",
+    priceUsd: "",
+    rating: 5.0,
+    sold: "200+",
+    short: "Bring a retro film mood to your iPhone footage.",
+    description: [
+      "Bring a retro film mood to your iPhone footage!",
+      "Warm, nostalgic colors with a soft film feel, made for everyday stories, street and travel videos."
+    ],
+    warning: "Only compatible with Apple Log footage (iPhone 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max).",
+    whatYouGet: [
+      "1 Retro Film LUT (.cube file)",
+      "Made for Apple Log footage",
+      "Installation guide",
+      "Free updates"
+    ],
+    compatibility: [
+      "DaVinci Resolve",
+      "CapCut",
+      "Adobe Premiere Pro",
+      "Final Cut Pro",
+      "LumaFusion",
+      "Blackmagic Camera app"
+    ],
+    trakteer: "https://trakteer.id/jonathan_efraim/shop/jojo-jejes-retro-film-lut-14HJx",
+    kofi: ""
+  }
+];
