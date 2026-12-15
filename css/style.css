@@ -190,3 +190,5 @@ section[id] { scroll-margin-top: 80px; }
   .product-info { position: sticky; top: 96px; }
   .product-sections { grid-template-columns: 2fr 1fr 1fr; }
 }
+.btn-buy { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; }
+.btn-icon { width: 28px; height: 28px; flex: none; }

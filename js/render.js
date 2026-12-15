@@ -62,9 +62,10 @@
     if (meta) meta.content = p.short;
 
     const list = items => `<ul class="check-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+    const icon = (name) => `<img class="btn-icon" src="assets/icons/${name}.svg" alt="" width="28" height="28">`;
     const kofi = p.kofi
-      ? `<a class="btn btn-ghost btn-block" href="${p.kofi}" target="_blank" rel="noopener">Buy on Ko-fi${p.priceUsd ? " · " + p.priceUsd : ""}<small>International · USD</small></a>`
-      : `<span class="btn btn-ghost btn-block is-disabled">Ko-fi coming soon<small>International · USD</small></span>`;
+      ? `<a class="btn btn-ghost btn-block btn-buy" href="${p.kofi}" target="_blank" rel="noopener">${icon("kofi")}<span>Buy on Ko-fi${p.priceUsd ? " · " + p.priceUsd : ""}<small>International • USD</small></span></a>`
+      : `<span class="btn btn-ghost btn-block btn-buy is-disabled">${icon("kofi")}<span>Buy on Ko-fi<small>International • USD · coming soon</small></span></span>`;
 
     detail.innerHTML = `
       <div class="container">
@@ -80,7 +81,7 @@
             <p class="rating">${stars(p)}</p>
             <p class="price price-lg"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}</p>
             <div class="buy">
-              <a class="btn btn-primary btn-block" href="${p.trakteer}" target="_blank" rel="noopener">Buy on Trakteer<small>Indonesia · IDR</small></a>
+              <a class="btn btn-primary btn-block btn-buy" href="${p.trakteer}" target="_blank" rel="noopener">${icon("trakteer")}<span>Buy on Trakteer<small>Local (Indonesia) • IDR</small></span></a>
               ${kofi}
             </div>
             <p class="muted small">Instant digital download. <a href="supports.html#setup" class="underline">How to install</a></p>
