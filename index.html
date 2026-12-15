@@ -3,19 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jojo Jeje — iPhone Filmmaker</title>
-  <meta name="description" content="Apple Log LUTs, free filmmaking assets and tools by Jojo Jeje.">
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           background: #0e0e0d; color: #ecebe6; font-family: system-ui, sans-serif; text-align: center; }
-    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2rem, 8vw, 4rem); margin: 0 0 .5rem; }
-    p { color: #9a9890; margin: 0; }
-  </style>
+  <title>Jojo Jeje — iPhone Filmmaking, Apple Log LUTs & Free Tools</title>
+  <meta name="description" content="Apple Log LUTs, free filmmaking assets and practical tools for mobile filmmakers, by Jojo Jeje.">
+  <meta name="theme-color" content="#0f0f0e">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/layout.js" defer></script>
 </head>
-<body>
+<body data-page="home">
+  <header id="site-header"></header>
+
   <main>
-    <h1>Jojo Jeje</h1>
-    <p>iPhone filmmaking. Website coming soon.</p>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">iPhone Filmmaker · Indonesia</p>
+        <h1>Cinematic films, made with the <em>phone in your pocket.</em></h1>
+        <p class="lead">Apple Log LUTs, free filmmaking assets and simple tools for creators who shoot on mobile.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="products.html">Browse LUTs</a>
+          <a class="btn btn-ghost" href="free-assets.html">Free assets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Featured LUTs</h2><a class="link-arrow" href="products.html">All products →</a></div>
+        <div class="placeholder">LUT products — coming soon</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Free assets</h2><a class="link-arrow" href="free-assets.html">All assets →</a></div>
+        <div class="placeholder">Free assets — coming soon</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Filmmaking tools</h2><a class="link-arrow" href="products.html#tools">All tools →</a></div>
+        <div class="placeholder">Invoice Maker — coming soon</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>About me</h2><a class="link-arrow" href="about.html">Read more →</a></div>
+        <p class="lead" style="margin-top:0">Content creator and iPhone filmmaker based in Indonesia, sharing practical filmmaking tips, Apple Log color grading and editing in DaVinci Resolve, CapCut and Premiere.</p>
+      </div>
+    </section>
   </main>
+
+  <footer id="site-footer"></footer>
 </body>
 </html>
