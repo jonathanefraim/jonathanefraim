@@ -94,7 +94,7 @@
             ${p.warning ? `<p class="notice">⚠ ${p.warning}</p>` : ""}
           </section>
           <section>
-            <h2>What you get</h2>
+            <h2>What's Included</h2>
             ${list(p.whatYouGet)}
           </section>
           <section>
