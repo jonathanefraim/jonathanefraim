@@ -240,8 +240,10 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 .link-main { display: flex; align-items: center; gap: 14px; padding-right: 6px; }
 .link-main > span:not(.arrow) { flex: 1; min-width: 0; }
 .buy-mini { margin: 10px 0 0; gap: 8px; }
-.buy-mini .btn-buy { padding: 10px 6px; }
-.buy-mini .buy-title { font-size: 0.875rem; }
+.buy-mini .btn-buy { padding: 7px 6px; gap: 1px; }
+.buy-mini .buy-title { font-size: 0.8125rem; gap: 6px; }
+.buy-mini .btn-icon { width: 16px; height: 16px; }
+.buy-mini small { font-size: 0.625rem; }
 .link-main img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
 .arrow { color: var(--muted); }
 .links-socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px; font-size: 0.875rem; color: var(--muted); }

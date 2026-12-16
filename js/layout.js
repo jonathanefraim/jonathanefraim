@@ -5,7 +5,7 @@
 
 const NAV = [
   { label: "Home", href: "index.html", page: "home" },
-  { label: "Best Sellers", href: "links.html", page: "links" },
+  { label: "Creators' Favorites", href: "links.html", page: "links" },
   { label: "Products", href: "products.html", page: "products" },
   { label: "Free Assets", href: "free-assets.html", page: "free-assets" },
   { label: "Supports", href: "supports.html", page: "supports" },
