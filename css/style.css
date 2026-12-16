@@ -215,3 +215,29 @@ section[id] { scroll-margin-top: 80px; }
 html[data-currency="IDR"] .price-row[data-cur="USD"],
 html[data-currency="USD"] .price:not(.idr-only) .price-row[data-cur="IDR"] { display: none; }
 html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
+
+/* 12. Links page (link in bio) */
+.links-wrap { max-width: 520px; margin: 0 auto; padding: 40px var(--pad) 64px; }
+.links-profile { text-align: center; margin-bottom: 40px; }
+.avatar {
+  width: 88px; height: 88px; margin: 0 auto 16px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; font-family: var(--font-serif); font-size: 2rem;
+}
+.links-profile h1 { font-size: 2.5rem; margin-bottom: 4px; }
+.links-wrap .eyebrow { margin: 32px 0 12px; }
+.links-list { display: grid; gap: 10px; }
+.link-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface); transition: border-color .2s;
+}
+.link-item:hover { border-color: var(--muted); }
+.link-item > span:not(.arrow) { flex: 1; min-width: 0; }
+.link-item strong { display: block; font-weight: 600; }
+.link-item small { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 2px; }
+.link-product { padding: 10px 16px 10px 10px; }
+.link-product img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
+.arrow { color: var(--muted); }
+.links-socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px; font-size: 0.875rem; color: var(--muted); }
+.links-socials a:hover { color: var(--text); }

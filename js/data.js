@@ -59,3 +59,15 @@ const PRODUCTS = [
     kofi: ""
   }
 ];
+
+/* ----------------------------------------------------------
+   LINKS PAGE (link in bio)
+   Featured products appear automatically at the top.
+   Add, remove or reorder the buttons below.
+   ---------------------------------------------------------- */
+const LINKS = [
+  { label: "All Apple Log LUTs", note: "Browse the full catalog", url: "products.html" },
+  { label: "Free Assets", note: "Free LUTs, overlays & templates", url: "free-assets.html" },
+  { label: "Invoice Maker", note: "Free tool for freelancers · soon", url: "products.html#tools" },
+  { label: "How to install LUTs", note: "Setup guide", url: "supports.html#setup" }
+];
