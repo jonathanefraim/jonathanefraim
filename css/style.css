@@ -236,8 +236,13 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 .link-item > span:not(.arrow) { flex: 1; min-width: 0; }
 .link-item strong { display: block; font-weight: 600; }
 .link-item small { display: block; color: var(--muted); font-size: 0.8125rem; margin-top: 2px; }
-.link-product { padding: 10px 16px 10px 10px; }
-.link-product img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
+.link-product { display: block; padding: 10px; }
+.link-main { display: flex; align-items: center; gap: 14px; padding-right: 6px; }
+.link-main > span:not(.arrow) { flex: 1; min-width: 0; }
+.buy-mini { margin: 10px 0 0; gap: 8px; }
+.buy-mini .btn-buy { padding: 10px 6px; }
+.buy-mini .buy-title { font-size: 0.875rem; }
+.link-main img { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
 .arrow { color: var(--muted); }
 .links-socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px; font-size: 0.875rem; color: var(--muted); }
 .links-socials a:hover { color: var(--text); }
