@@ -24,13 +24,12 @@
       <article class="product-card">
         <a href="${url}" class="product-thumb">
           <img src="${root}${p.imageSmall}" alt="${p.name}" width="800" height="449" loading="lazy">
-          ${discount(p)}
         </a>
         <div class="product-body">
           <p class="eyebrow">${p.category}</p>
           <h3><a href="${url}">${p.name}</a></h3>
           <p class="rating">${stars(p)}</p>
-          <p class="price"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}</p>
+          <p class="price"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}${discount(p)}</p>
           <a class="btn btn-ghost btn-block" href="${url}">View details</a>
         </div>
       </article>`;
@@ -73,13 +72,12 @@
         <div class="product-layout">
           <div class="product-media">
             <img src="${p.image}" alt="${p.name}" width="1600" height="897">
-            ${discount(p)}
           </div>
           <div class="product-info">
             <p class="eyebrow">${p.category}</p>
             <h1>${p.name}</h1>
             <p class="rating">${stars(p)}</p>
-            <p class="price price-lg"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}</p>
+            <p class="price price-lg"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}${discount(p)}</p>
             <div class="buy">
               <a class="btn btn-primary btn-block btn-buy" href="${p.trakteer}" target="_blank" rel="noopener">${icon("trakteer")}<span>Buy on Trakteer<small>Local (Indonesia) • IDR</small></span></a>
               ${kofi}
