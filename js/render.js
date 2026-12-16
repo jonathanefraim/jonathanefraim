@@ -6,12 +6,50 @@
 (function () {
   const root = document.body.dataset.root || "";
 
-  function discount(p) {
-    const n = s => Number(String(s).replace(/[^0-9]/g, ""));
-    if (!p.priceOld) return "";
-    const pct = Math.round((1 - n(p.price) / n(p.priceOld)) * 100);
+  /* Currency: IDR or USD. Remembered on this device.
+     First visit: Indonesian browsers see IDR, others see USD. */
+  const saved = localStorage.getItem("currency");
+  let currency = saved || ((navigator.language || "").toLowerCase().startsWith("id") ? "IDR" : "USD");
+
+  function num(s) {
+    return Number(String(s).replace(/[^0-9.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+  }
+
+  function discount(now, old) {
+    if (!old) return "";
+    const pct = Math.round((1 - num(now) / num(old)) * 100);
     return pct > 0 ? `<span class="badge">−${pct}%</span>` : "";
   }
+
+  function onePrice(cur, now, old) {
+    if (!now) return "";
+    return `<span class="price-row" data-cur="${cur}"><strong>${now}</strong>${old ? `<s>${old}</s>` : ""}${discount(now, old)}</span>`;
+  }
+
+  function price(p, big) {
+    const hasUsd = !!p.priceUsd;
+    const toggle = hasUsd ? `
+      <div class="cur-toggle" role="group" aria-label="Currency">
+        <button type="button" data-set-cur="IDR">IDR</button>
+        <button type="button" data-set-cur="USD">USD</button>
+      </div>` : "";
+    return `${toggle}<p class="price${big ? " price-lg" : ""}${hasUsd ? "" : " idr-only"}">
+      ${onePrice("IDR", p.price, p.priceOld)}${onePrice("USD", p.priceUsd, p.priceOldUsd)}</p>`;
+  }
+
+  function applyCurrency() {
+    document.documentElement.dataset.currency = currency;
+    document.querySelectorAll("[data-set-cur]").forEach(b =>
+      b.setAttribute("aria-pressed", b.dataset.setCur === currency));
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-set-cur]");
+    if (!b) return;
+    currency = b.dataset.setCur;
+    localStorage.setItem("currency", currency);
+    applyCurrency();
+  });
 
   function stars(p) {
     return `<span class="stars" aria-label="Rated ${p.rating} out of 5">★★★★★</span>
@@ -29,7 +67,7 @@
           <p class="eyebrow">${p.category}</p>
           <h3><a href="${url}">${p.name}</a></h3>
           <p class="rating">${stars(p)}</p>
-          <p class="price"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}${discount(p)}</p>
+          ${price(p)}
           <a class="btn btn-ghost btn-block" href="${url}">View details</a>
         </div>
       </article>`;
@@ -77,7 +115,7 @@
             <p class="eyebrow">${p.category}</p>
             <h1>${p.name}</h1>
             <p class="rating">${stars(p)}</p>
-            <p class="price price-lg"><strong>${p.price}</strong>${p.priceOld ? `<s>${p.priceOld}</s>` : ""}${discount(p)}</p>
+            ${price(p, true)}
             <div class="buy">
               <a class="btn btn-primary btn-block btn-buy" href="${p.trakteer}" target="_blank" rel="noopener">${icon("trakteer")}<span>Buy on Trakteer<small>Local (Indonesia) • IDR</small></span></a>
               ${kofi}
@@ -103,4 +141,5 @@
         </div>
       </div>`;
   }
+  applyCurrency();
 })();

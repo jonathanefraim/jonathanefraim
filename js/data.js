@@ -31,7 +31,8 @@ const PRODUCTS = [
     imageSmall: "assets/images/products/retro-film-sm.webp",
     price: "Rp49.000",
     priceOld: "Rp99.000",
-    priceUsd: "",
+    priceUsd: "$2.99",
+    priceOldUsd: "$5.99", // crossed-out USD price (leave "" for none)
     rating: 5.0,
     sold: "200+",
     short: "Bring a retro film mood to your iPhone footage.",
