@@ -99,10 +99,12 @@
     if (meta) meta.content = p.short;
 
     const list = items => `<ul class="check-list">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
-    const icon = (name) => `<img class="btn-icon" src="assets/icons/${name}.svg" alt="" width="28" height="28">`;
-    const kofi = p.kofi
-      ? `<a class="btn btn-ghost btn-block btn-buy" href="${p.kofi}" target="_blank" rel="noopener">${icon("kofi")}<span>Buy on Ko-fi${p.priceUsd ? " · " + p.priceUsd : ""}<small>International • USD</small></span></a>`
-      : `<span class="btn btn-ghost btn-block btn-buy is-disabled">${icon("kofi")}<span>Buy on Ko-fi<small>International • USD · coming soon</small></span></span>`;
+    const icon = (name) => `<img class="btn-icon" src="assets/icons/${name}.svg" alt="" width="20" height="20">`;
+    const buyBtn = (brand, url, label, sub) => url
+      ? `<a class="btn-buy buy-${brand}" href="${url}" target="_blank" rel="noopener">
+           <span class="buy-title">${icon(brand)}${label}</span><small>${sub}</small></a>`
+      : `<span class="btn-buy buy-${brand} is-disabled">
+           <span class="buy-title">${icon(brand)}${label}</span><small>Coming soon</small></span>`;
 
     detail.innerHTML = `
       <div class="container">
@@ -117,8 +119,8 @@
             <p class="rating">${stars(p)}</p>
             ${price(p, true)}
             <div class="buy">
-              <a class="btn btn-primary btn-block btn-buy" href="${p.trakteer}" target="_blank" rel="noopener">${icon("trakteer")}<span>Buy on Trakteer<small>Local (Indonesia) • IDR</small></span></a>
-              ${kofi}
+              ${buyBtn("trakteer", p.trakteer, "Buy on Trakteer", "Local (Indonesia) • IDR")}
+              ${buyBtn("kofi", p.kofi, "Buy on Ko-fi", "International • USD")}
             </div>
             <p class="muted small">Instant digital download. <a href="supports.html#setup" class="underline">How to install</a></p>
           </div>

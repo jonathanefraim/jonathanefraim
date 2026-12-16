@@ -174,7 +174,7 @@ section[id] { scroll-margin-top: 80px; }
 .product-media img { width: 100%; }
 .product-info h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); }
 .price-lg strong { font-size: 2rem; }
-.buy { display: grid; gap: 0; margin: 8px 0 16px; }
+.buy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 16px; }
 .small { font-size: 0.875rem; }
 .underline { text-decoration: underline; text-underline-offset: 3px; }
 .product-sections { display: grid; gap: 48px; padding: var(--gap) 0; margin-top: var(--gap); border-top: 1px solid var(--line); }
@@ -190,8 +190,17 @@ section[id] { scroll-margin-top: 80px; }
   .product-info { position: sticky; top: 96px; }
   .product-sections { grid-template-columns: 2fr 1fr 1fr; }
 }
-.btn-buy { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; }
-.btn-icon { width: 28px; height: 28px; flex: none; }
+.btn-buy {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 14px 8px; border-radius: var(--radius); color: #fff; text-align: center; transition: opacity .2s;
+}
+.btn-buy:hover { opacity: .88; }
+.buy-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+.btn-buy small { font-size: 0.6875rem; opacity: .85; }
+.btn-icon { width: 20px; height: 20px; flex: none; filter: brightness(0) invert(1); }
+.buy-trakteer { background: #BE1E2D; }
+.buy-kofi { background: #1E88E5; }
+@media (max-width: 359px) { .buy { grid-template-columns: 1fr; } }
 
 /* 11. Currency toggle (IDR / USD) */
 .cur-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; margin-top: 14px; }
