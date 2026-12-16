@@ -78,6 +78,28 @@ const FREE_ASSETS = [
     format: "",
     size: "",
     download: "https://drive.google.com/drive/folders/131t7dXsvDTFVBn8OdS7fMkln-0CYVtYd"
+  },
+  {
+    id: "film-burns",
+    featured: true,
+    name: "Film Burns",
+    description: "Free film burn overlays for transitions and a vintage feel.",
+    image: "assets/images/free/film-burns.webp",
+    imageSmall: "assets/images/free/film-burns-sm.webp",
+    format: "",
+    size: "",
+    download: "https://drive.google.com/drive/folders/10Urm-fiEOgHffLe9klNNpGWp4wLCrGBa"
+  },
+  {
+    id: "sound-effects-daruma",
+    featured: true,
+    name: "Free Sound Effects by Daruma",
+    description: "Free sound effects pack for your edits.",
+    image: "assets/images/free/sound-effects-daruma.webp",
+    imageSmall: "assets/images/free/sound-effects-daruma-sm.webp",
+    format: "",
+    size: "",
+    download: "https://drive.google.com/drive/folders/1txMbxwPk6XpmSXGEnq532aMKBWnNjQeZ"
   }
 ];
 
