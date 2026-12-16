@@ -84,6 +84,32 @@
   fill("featured-products", PRODUCTS.filter(p => p.featured));
   fill("all-products", PRODUCTS);
 
+  /* Free assets */
+  function assetCard(a) {
+    const meta = [a.format, a.size].filter(Boolean).join(" · ");
+    return `
+      <article class="product-card">
+        <a href="${a.download}" class="product-thumb" target="_blank" rel="noopener">
+          <img src="${root}${a.imageSmall}" alt="${a.name}" width="800" height="450" loading="lazy">
+        </a>
+        <div class="product-body">
+          <p class="eyebrow">Free${meta ? " · " + meta : ""}</p>
+          <h3>${a.name}</h3>
+          <p class="muted" style="margin-top:8px">${a.description}</p>
+          <a class="btn-download" href="${a.download}" target="_blank" rel="noopener">↓ Download free</a>
+        </div>
+      </article>`;
+  }
+  function fillAssets(id, list) {
+    const el = document.getElementById(id);
+    if (!el || typeof FREE_ASSETS === "undefined") return;
+    el.innerHTML = list.length
+      ? `<div class="product-grid">${list.map(assetCard).join("")}</div>`
+      : `<div class="placeholder">Coming soon</div>`;
+  }
+  fillAssets("all-assets", FREE_ASSETS);
+  fillAssets("featured-assets", FREE_ASSETS.filter(a => a.featured));
+
   /* Product detail page */
   const detail = document.getElementById("product-detail");
   if (detail) {

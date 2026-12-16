@@ -283,3 +283,10 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 #links-products .link-product:not(:has(.buy-mini)) strong { font-size: .8125rem; }
 #links-products .link-product:not(:has(.buy-mini)) small { display: none; }
 #links-products .btn-download { padding: 7px; font-size: .75rem; width: 100%; align-self: stretch; }
+.product-body .btn-download { margin-top: 16px; padding: 12px; font-size: 0.9375rem; }
+.product-thumb { border: 1px solid var(--line); }
+.product-card { display: flex; flex-direction: column; }
+.product-card .product-body { flex: 1; display: flex; flex-direction: column; }
+.product-card .product-body .btn-download, .product-card .product-body .btn-block { margin-top: auto; }
+.product-card .product-body > :nth-last-child(2) { margin-bottom: 16px; }
+.product-card .cur-toggle, .product-card .price, .product-card .rating { align-self: flex-start; }
