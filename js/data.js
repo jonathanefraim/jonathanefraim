@@ -25,6 +25,7 @@ const PRODUCTS = [
   {
     id: "retro-film",
     featured: true,
+    tag: "Best Value", // small ribbon on the Links page (leave "" for none)
     category: "Apple Log LUT",
     name: "Jojo Jeje's Retro Film LUT",
     image: "assets/images/products/retro-film.webp",
@@ -57,6 +58,26 @@ const PRODUCTS = [
     ],
     trakteer: "https://trakteer.id/jonathan_efraim/shop/jojo-jejes-retro-film-lut-14HJx",
     kofi: ""
+  }
+];
+
+/* ----------------------------------------------------------
+   FREE ASSETS
+   To add one: copy a whole { ... } block and edit it.
+   - featured: true = also show on the Links page
+   - format / size: leave "" if unknown
+   ---------------------------------------------------------- */
+const FREE_ASSETS = [
+  {
+    id: "rounded-frames",
+    featured: true,
+    name: "Rounded Frames by Jojo Jeje",
+    description: "Free rounded frame overlays for your edits.",
+    image: "assets/images/free/rounded-frames.webp",
+    imageSmall: "assets/images/free/rounded-frames-sm.webp",
+    format: "",
+    size: "",
+    download: "https://drive.google.com/drive/folders/131t7dXsvDTFVBn8OdS7fMkln-0CYVtYd"
   }
 ];
 
