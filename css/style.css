@@ -263,3 +263,23 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 .arrow { color: var(--muted); }
 .links-socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 40px; font-size: 0.875rem; color: var(--muted); }
 .links-socials a:hover { color: var(--text); }
+
+/* 13. Links page — cover photo + grid layout */
+.links-page .links-wrap { padding-top: 0; }
+.links-page .links-profile { position: relative; margin: 0 calc(var(--pad) * -1) 24px; text-align: left; }
+.links-page .links-profile .avatar { width: 100%; height: 300px; border-radius: 0; border: 0; margin: 0; object-position: 50% 30%; }
+.links-page .links-profile h1, .links-page .links-profile p {
+  position: absolute; left: var(--pad); z-index: 1;
+  color: #fff !important; text-shadow: 0 2px 12px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8);
+}
+.links-page .links-profile h1 { bottom: 34px; font-size: 3rem; }
+.links-page .links-profile p { bottom: 14px; opacity: .9; }
+@media (min-width: 560px) { .links-page .links-profile { margin: 0 0 24px; } .links-page .links-profile .avatar { border-radius: 0 0 var(--radius) var(--radius); height: 360px; } }
+#links-products { grid-template-columns: 1fr 1fr; }
+#links-products .link-product:has(.buy-mini) { grid-column: span 2; }
+#links-products .link-product:not(:has(.buy-mini)) { display: flex; flex-direction: column; }
+#links-products .link-product:not(:has(.buy-mini)) .link-main { flex-direction: column; align-items: stretch; gap: 8px; flex: 1; }
+#links-products .link-product:not(:has(.buy-mini)) .link-main img { width: 100%; height: auto; aspect-ratio: 16/9; }
+#links-products .link-product:not(:has(.buy-mini)) strong { font-size: .8125rem; }
+#links-products .link-product:not(:has(.buy-mini)) small { display: none; }
+#links-products .btn-download { padding: 7px; font-size: .75rem; width: 100%; align-self: stretch; }
