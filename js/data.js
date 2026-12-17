@@ -39,7 +39,15 @@ const PRODUCTS = [
     short: "Bring a retro film mood to your iPhone footage.",
     description: [
       "Bring a retro film mood to your iPhone footage!",
-      "Warm, nostalgic colors with a soft film feel, made for everyday stories, street and travel videos."
+      "This LUT gives your videos a more cinematic feel with warmer tones and soft, gentle contrast. With just one preset you can record a retro film look straight from your iPhone, no color grading needed.",
+      "Perfect for travel videos, fashion, personal vlogs, street and everyday stories."
+    ],
+    beforeAfter: "assets/images/guide/before-after.webp", // before/after photo (leave "" for none)
+    highlights: [
+      "Warmer, nostalgic film tones",
+      "Soft contrast that stays natural on skin",
+      "Record the look live in Blackmagic Camera",
+      "One LUT, no color grading needed"
     ],
     warning: "Only compatible with Apple Log footage (iPhone 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, 17 Pro, 17 Pro Max, 18 Pro, 18 Pro Max).",
     whatYouGet: [
@@ -101,6 +109,27 @@ const FREE_ASSETS = [
     size: "",
     download: "https://drive.google.com/drive/folders/1txMbxwPk6XpmSXGEnq532aMKBWnNjQeZ"
   }
+];
+
+/* ----------------------------------------------------------
+   FAQ (shown on the Supports page and product pages)
+   To add one: copy a { q: "...", a: "..." } line and edit it.
+   ---------------------------------------------------------- */
+const FAQ = [
+  { q: "Which iPhones can use this LUT?",
+    a: "Only iPhones that can record Apple Log: iPhone 15 Pro, 15 Pro Max, 16 Pro, 16 Pro Max, 17 Pro, 17 Pro Max and newer Pro models." },
+  { q: "My iPhone is not a Pro model. Can I still use it?",
+    a: "Sorry, no. The LUT is made for Apple Log footage only. On normal (non-Log) videos the colors will look wrong." },
+  { q: "How do I get the file after I buy?",
+    a: "After payment on Trakteer or Ko-fi you get a download link for the .cube file. Save it to the Files app on your iPhone, then follow the setup guide." },
+  { q: "Do I need the Blackmagic Camera app?",
+    a: "It is the easiest way: it is free and lets you record with the look already applied. You can also add the LUT later in an editor like CapCut, DaVinci Resolve, Premiere Pro, Final Cut Pro or LumaFusion." },
+  { q: "My video looks grey and flat. Is something wrong?",
+    a: "That is how Apple Log looks without a LUT. Make sure the LUT is selected in LUTs Manager and \"Record LUT to Clip\" is turned on, or apply the LUT in your editor." },
+  { q: "Which color space should I choose?",
+    a: "In Blackmagic Camera go to Settings > Color Space and choose \"Apple Log - HDR\". The LUT will not look right with Rec.709, Rec.2020 or P3." },
+  { q: "I need more help. How can I reach you?",
+    a: "Send me a DM on TikTok @jonathan_efraim and I will help you set it up." }
 ];
 
 /* ----------------------------------------------------------

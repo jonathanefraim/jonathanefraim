@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
   <script src="js/layout.js" defer></script>
+  <script src="js/render.js" defer></script>
 </head>
 <body data-page="supports">
   <header id="site-header"></header>
@@ -29,13 +30,84 @@
     <section class="section" id="setup">
       <div class="container">
         <div class="section-head"><h2>How to install</h2></div>
-        <div class="placeholder">How to install — coming soon</div>
+        <p class="lead" style="margin-top:0">Record the Retro Film look straight from your iPhone with the free Blackmagic Camera app. It takes about 2 minutes.</p>
+
+        <div class="guide-before">
+          <p class="eyebrow">Before you start</p>
+          <ul class="check-list">
+            <li>An iPhone that records Apple Log (iPhone 15 Pro / Pro Max or newer Pro model)</li>
+            <li>The LUT file (.cube) saved in the Files app on your iPhone</li>
+          </ul>
+        </div>
+
+        <div class="guide-stage">
+          <h3><span>Part 1</span>Get Blackmagic Camera</h3>
+          <div class="guide-grid">
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-1.webp" alt="Step 1: Download the app" width="486" height="720" loading="lazy">
+              <figcaption><strong>1. Download the app</strong>Install the free Blackmagic Camera app from the App Store.</figcaption>
+            </figure>
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-2.webp" alt="Step 2: Allow access" width="487" height="720" loading="lazy">
+              <figcaption><strong>2. Allow access</strong>Tap Continue and allow Camera and Microphone so the app can record.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="guide-stage">
+          <h3><span>Part 2</span>Use the full screen</h3>
+          <div class="guide-grid">
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-3.webp" alt="Step 3: Open Settings" width="542" height="720" loading="lazy">
+              <figcaption><strong>3. Open Settings</strong>This is the first screen. Tap Settings (gear icon) at the bottom right.</figcaption>
+            </figure>
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-4.webp" alt="Step 4: Turn on Enable Vertical Video" width="540" height="720" loading="lazy">
+              <figcaption><strong>4. Turn on Enable Vertical Video</strong>This makes the camera fill your whole screen when you hold the phone upright.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="guide-stage">
+          <h3><span>Part 3</span>Switch to Apple Log</h3>
+          <div class="guide-grid">
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-5.webp" alt="Step 5: Tap Color Space" width="775" height="720" loading="lazy">
+              <figcaption><strong>5. Tap Color Space</strong>In Settings, under Record, tap Color Space (it says Rec.709 by default).</figcaption>
+            </figure>
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-6.webp" alt="Step 6: Choose Apple Log - HDR" width="772" height="720" loading="lazy">
+              <figcaption><strong>6. Choose Apple Log - HDR</strong>Select Apple Log - HDR. The LUT only looks right with this setting.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="guide-stage">
+          <h3><span>Part 4</span>Import the LUT</h3>
+          <div class="guide-grid">
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-7.webp" alt="Step 7: Turn off Record Proxy" width="578" height="720" loading="lazy">
+              <figcaption><strong>7. Turn off Record Proxy</strong>Scroll to Media and switch Record Proxy off.</figcaption>
+            </figure>
+            <figure class="guide-step">
+              <img src="assets/images/guide/step-8.webp" alt="Step 8: Import and turn on the LUT" width="576" height="720" loading="lazy">
+              <figcaption><strong>8. Import and turn on the LUT</strong>Open LUTs Manager, import the .cube file from Files and select it. Then turn on Record LUT to Clip.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="notice">✓ Done! Go back to the camera and start recording. Your footage now has the Retro Film look. If your video still looks grey and flat, check that Color Space is Apple Log - HDR and the LUT is selected.</p>
+
+        <div class="guide-editor">
+          <h3>Using an editing app instead?</h3>
+          <p class="muted">Record in Apple Log first, then add the LUT while editing. In CapCut, DaVinci Resolve, Premiere Pro, Final Cut Pro or LumaFusion, look for the LUT option, import the .cube file and apply it to your Apple Log clip.</p>
+        </div>
       </div>
     </section>
     <section class="section" id="help">
       <div class="container">
-        <div class="section-head"><h2>Help</h2></div>
-        <div class="placeholder">Help — coming soon</div>
+        <div class="section-head"><h2>FAQ</h2></div>
+        <div id="faq-list"></div>
       </div>
     </section>
     <section class="section" id="contact">

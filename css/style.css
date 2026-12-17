@@ -290,3 +290,35 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 .product-card .product-body .btn-download, .product-card .product-body .btn-block { margin-top: auto; }
 .product-card .product-body > :nth-last-child(2) { margin-bottom: 16px; }
 .product-card .cur-toggle, .product-card .price, .product-card .rating { align-self: flex-start; }
+
+/* 14. Setup guide + FAQ */
+.guide-before { margin: 32px 0 8px; max-width: 620px; }
+.guide-stage { margin-top: 56px; }
+.guide-stage h3 { font-size: 2rem; margin-bottom: 20px; }
+.guide-stage h3 span { display: block; font: 600 0.75rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.guide-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .guide-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.guide-step { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.guide-step img { width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #171716; }
+.guide-step figcaption { padding: 16px 18px 20px; color: var(--muted); font-size: 0.9375rem; border-top: 1px solid var(--line); }
+.guide-step figcaption strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 4px; }
+.guide-stage + .notice, .guide-grid + .notice { margin-top: 48px !important; }
+.notice + .guide-editor { margin-top: 48px; }
+.guide-editor { max-width: 620px; }
+.guide-editor h3 { margin-bottom: 12px; }
+.faq { border-top: 1px solid var(--line); max-width: 760px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 18px 32px 18px 0; position: relative; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 1.375rem; font-weight: 400; color: var(--muted); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { color: var(--muted); padding: 0 0 20px; max-width: 640px; }
+.product-extra { padding: var(--gap) 0 0; }
+.product-extra h2 { font-size: 2rem; margin-bottom: 20px; }
+.before-after { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); max-width: 900px; }
+.before-after figcaption { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 0.8125rem; color: var(--muted); background: var(--surface); }
+.mini-steps { margin: 0; padding-left: 1.4em; max-width: 620px; color: var(--muted); }
+.mini-steps li { padding: 10px 0 10px 6px; border-bottom: 1px solid var(--line); }
+.mini-steps li::marker { color: var(--accent); font-weight: 700; }
+.mini-steps strong { color: var(--text); font-weight: 600; }
+.product-extra:last-child { padding-bottom: var(--gap); }

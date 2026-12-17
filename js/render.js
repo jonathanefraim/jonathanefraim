@@ -110,6 +110,14 @@
   fillAssets("all-assets", FREE_ASSETS);
   fillAssets("featured-assets", FREE_ASSETS.filter(a => a.featured));
 
+  /* FAQ (Supports page: <div id="faq-list">) */
+  function faqHtml(items) {
+    return `<div class="faq">${items.map(f => `
+      <details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("")}</div>`;
+  }
+  const faqEl = document.getElementById("faq-list");
+  if (faqEl && typeof FAQ !== "undefined") faqEl.innerHTML = faqHtml(FAQ);
+
   /* Product detail page */
   const detail = document.getElementById("product-detail");
   if (detail) {
@@ -156,6 +164,7 @@
           <section>
             <h2>Description</h2>
             ${p.description.map(t => `<p>${t}</p>`).join("")}
+            ${p.highlights ? `<ul class="check-list" style="margin-top:20px">${p.highlights.map(i => `<li>${i}</li>`).join("")}</ul>` : ""}
             ${p.warning ? `<p class="notice">⚠ ${p.warning}</p>` : ""}
           </section>
           <section>
@@ -167,6 +176,33 @@
             ${list(p.compatibility)}
           </section>
         </div>
+
+        ${p.beforeAfter ? `
+        <section class="product-extra">
+          <h2>Before &amp; after</h2>
+          <figure class="before-after">
+            <img src="${p.beforeAfter}" alt="Apple Log footage before and after ${p.name}" width="936" height="674" loading="lazy">
+            <figcaption><span>Each photo: left side = Apple Log (before), right side = with the LUT (after)</span></figcaption>
+          </figure>
+        </section>` : ""}
+
+        <section class="product-extra">
+          <h2>How to use</h2>
+          <ol class="mini-steps">
+            <li><strong>Download</strong> the .cube file and save it to the Files app.</li>
+            <li><strong>Open Blackmagic Camera</strong> and set Color Space to Apple Log - HDR.</li>
+            <li><strong>Import the LUT</strong> in LUTs Manager and turn on Record LUT to Clip.</li>
+            <li><strong>Record</strong> and your footage gets the retro film look.</li>
+          </ol>
+          <a class="btn btn-ghost" href="supports.html#setup" style="margin-top:24px">Full guide with pictures →</a>
+        </section>
+
+        ${typeof FAQ !== "undefined" ? `
+        <section class="product-extra">
+          <h2>FAQ</h2>
+          ${faqHtml(FAQ.slice(0, 5))}
+          <a class="link-arrow underline" href="supports.html#help" style="display:inline-block;margin-top:20px">More questions →</a>
+        </section>` : ""}
       </div>`;
   }
   applyCurrency();
