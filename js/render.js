@@ -111,6 +111,31 @@
   fillAssets("all-assets", FREE_ASSETS);
   fillAssets("featured-assets", FREE_ASSETS.filter(a => a.featured));
 
+  /* Tools */
+  function toolCard(t) {
+    return `
+      <article class="product-card">
+        <a href="${root}${t.url}" class="product-thumb">
+          <img src="${root}${t.imageSmall}" alt="${t.name}" width="800" height="450" loading="lazy">
+        </a>
+        <div class="product-body">
+          <p class="eyebrow">Free tool</p>
+          <h3>${t.name}</h3>
+          <p class="muted" style="margin-top:8px">${t.description}</p>
+          <a class="btn btn-primary btn-block" href="${root}${t.url}">Open ${t.name} →</a>
+        </div>
+      </article>`;
+  }
+  function fillTools(id, list) {
+    const el = document.getElementById(id);
+    if (!el || typeof TOOLS === "undefined") return;
+    el.innerHTML = list.length
+      ? `<div class="product-grid">${list.map(toolCard).join("")}</div>`
+      : `<div class="placeholder">Coming soon</div>`;
+  }
+  fillTools("all-tools", TOOLS);
+  fillTools("featured-tools", TOOLS.filter(t => t.featured));
+
   /* FAQ (Supports page: <div id="faq-list">) */
   function faqHtml(items) {
     return `<div class="faq">${items.map(f => `

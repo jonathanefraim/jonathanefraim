@@ -133,6 +133,22 @@ const FAQ = [
 ];
 
 /* ----------------------------------------------------------
+   TOOLS (Pocket Filmmaking Tools, free web tools)
+   - featured: true = also show on the Home page
+   ---------------------------------------------------------- */
+const TOOLS = [
+  {
+    id: "invoice-maker",
+    featured: true,
+    name: "Invoice Maker",
+    description: "Free invoices and quotations for creators in Indonesia. IDR or USD, PPh and DP, bank, e-wallet and QRIS, PDF and WhatsApp.",
+    image: "assets/images/tools/invoice-maker.webp",
+    imageSmall: "assets/images/tools/invoice-maker-sm.webp",
+    url: "tools/invoice.html"
+  }
+];
+
+/* ----------------------------------------------------------
    LINKS PAGE (link in bio)
    Featured products appear automatically at the top.
    Add, remove or reorder the buttons below.
@@ -140,6 +156,6 @@ const FAQ = [
 const LINKS = [
   { label: "All Apple Log LUTs", note: "Browse the full catalog", url: "products.html" },
   { label: "Free Assets", note: "Free LUTs, overlays & templates", url: "free-assets.html" },
-  { label: "Invoice Maker", note: "Free tool for freelancers · soon", url: "products.html#tools" },
+  { label: "Invoice Maker", note: "Free invoices & quotations for creators", url: "tools/invoice.html" },
   { label: "How to install LUTs", note: "Setup guide", url: "supports.html#setup" }
 ];

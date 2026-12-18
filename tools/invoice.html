@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Invoice Maker for Creators &amp; Freelancers | Jojo Jeje</title>
+  <meta name="description" content="Free invoice and quotation maker for filmmakers, content creators and freelancers in Indonesia. IDR or USD, PPN and PPh, down payment, bank and e-wallet details, WhatsApp share and PDF download.">
+  <meta name="theme-color" content="#0f0f0e">
+  <link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/invoice.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/invoice.js" defer></script>
+</head>
+<body data-page="products" data-root="../" class="inv-page">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head inv-head">
+      <div class="container">
+        <p class="breadcrumb" style="padding:0 0 20px"><a href="../products.html#tools">Pocket Filmmaking Tools</a> / Invoice Maker</p>
+        <p class="eyebrow">Free tool</p>
+        <h1>Invoice Maker</h1>
+        <p class="lead">Make a clean invoice or quotation in a few minutes. Built for filmmakers, editors and content creators in Indonesia. Free, no sign up. Everything stays in your browser.</p>
+      </div>
+    </section>
+
+    <div class="inv-toolbar">
+      <div class="container">
+        <div class="inv-tabs" role="tablist">
+          <button type="button" role="tab" data-tab="edit" aria-selected="true">Edit</button>
+          <button type="button" role="tab" data-tab="preview" aria-selected="false">Preview</button>
+        </div>
+        <div class="inv-actions">
+          <button type="button" class="inv-btn" data-action="new">New</button>
+          <button type="button" class="inv-btn" data-action="save">Save</button>
+          <button type="button" class="inv-btn" data-action="whatsapp">WhatsApp</button>
+          <button type="button" class="inv-btn inv-btn-main" data-action="pdf">Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container inv-layout">
+      <!-- ================= FORM ================= -->
+      <form class="inv-form" id="inv-form" autocomplete="on" onsubmit="return false">
+
+        <fieldset class="inv-card">
+          <legend>Document</legend>
+          <div class="seg" data-seg="docType">
+            <button type="button" data-value="invoice">Invoice</button>
+            <button type="button" data-value="quotation">Quotation</button>
+          </div>
+          <div class="grid-2">
+            <label>Number<input data-bind="number" placeholder="INV/2026/12/001"></label>
+            <label>Currency
+              <select data-bind="currency"><option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option></select>
+            </label>
+            <label>Issue date<input type="date" data-bind="issueDate"></label>
+            <label><span data-due-label>Due</span>
+              <select data-bind="terms">
+                <option value="0">On receipt</option>
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+                <option value="30">30 days</option>
+                <option value="custom">Pick a date</option>
+              </select>
+            </label>
+            <label data-show="custom-due">Due date<input type="date" data-bind="dueDate"></label>
+            <label data-show="invoice-only">Status
+              <select data-bind="status">
+                <option value="unpaid">Unpaid</option>
+                <option value="dp">Down payment received</option>
+                <option value="paid">Paid in full</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Your details</legend>
+          <p class="hint">Saved on this device, so you only fill this once.</p>
+          <div class="img-row">
+            <div class="img-drop" data-img="from.logo">
+              <img alt="" hidden>
+              <span>+ Logo</span>
+              <input type="file" accept="image/*" aria-label="Upload logo">
+              <button type="button" class="img-remove" aria-label="Remove logo" hidden>×</button>
+            </div>
+            <div class="grow">
+              <label>Name or studio<input data-bind="from.name" placeholder="Jojo Jeje Films"></label>
+              <label>What you do<input data-bind="from.role" placeholder="Videographer & Editor"></label>
+            </div>
+          </div>
+          <div class="grid-2">
+            <label>Email<input type="email" data-bind="from.email" placeholder="you@email.com"></label>
+            <label>WhatsApp<input type="tel" data-bind="from.phone" placeholder="0812 3456 7890"></label>
+            <label>Instagram / TikTok / website<input data-bind="from.social" placeholder="@jonathan_efraim"></label>
+            <label>NPWP (optional)<input data-bind="from.npwp" placeholder="00.000.000.0-000.000"></label>
+          </div>
+          <label>Address<textarea rows="2" data-bind="from.address" placeholder="Jakarta, Indonesia"></textarea></label>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Bill to</legend>
+          <div class="grid-2">
+            <label>Client name<input data-bind="to.name" list="client-list" placeholder="Brand, agency or person"></label>
+            <label>PIC / contact person<input data-bind="to.pic" placeholder="Mbak Sinta (Marketing)"></label>
+            <label>Email<input type="email" data-bind="to.email"></label>
+            <label>WhatsApp<input type="tel" data-bind="to.phone" placeholder="0812..."></label>
+          </div>
+          <label>Address<textarea rows="2" data-bind="to.address"></textarea></label>
+          <datalist id="client-list"></datalist>
+          <p class="hint">Clients from saved invoices appear when you type their name.</p>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Project</legend>
+          <label>Project name<input data-bind="project.title" placeholder="Ramadan campaign: 3 TikTok videos"></label>
+          <div class="grid-2">
+            <label>Shoot / event date<input data-bind="project.date" placeholder="20–21 Dec 2026"></label>
+            <label>PO / reference no.<input data-bind="project.ref" placeholder="Optional"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Services</legend>
+          <div id="items"></div>
+          <div class="item-add">
+            <button type="button" class="inv-btn" data-action="add-item">+ Add line</button>
+            <select id="preset" aria-label="Add a common service">
+              <option value="">+ Add a common service…</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Discount, tax &amp; down payment</legend>
+          <div class="grid-2">
+            <label>Discount
+              <span class="combo">
+                <input type="number" min="0" step="any" inputmode="decimal" data-bind="discount.value" placeholder="0">
+                <select data-bind="discount.type" aria-label="Discount type"><option value="pct">%</option><option value="amt">amount</option></select>
+              </span>
+            </label>
+            <label>Down payment (DP)
+              <span class="combo">
+                <input type="number" min="0" step="any" inputmode="decimal" data-bind="dp.value" placeholder="0">
+                <select data-bind="dp.type" aria-label="Down payment type"><option value="pct">%</option><option value="amt">amount</option></select>
+              </span>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" data-bind="tax.on"> Add tax (e.g. PPN)</label>
+          <div class="grid-2" data-show="tax">
+            <label>Tax name<input data-bind="tax.name" placeholder="PPN"></label>
+            <label>Rate %<input type="number" min="0" step="any" inputmode="decimal" data-bind="tax.rate"></label>
+          </div>
+          <label class="check"><input type="checkbox" data-bind="wht.on"> Client withholds tax (PPh 21 / PPh 23)</label>
+          <div class="grid-2" data-show="wht">
+            <label>Tax name
+              <select data-bind="wht.name">
+                <option>PPh 23</option><option>PPh 21</option><option>Withholding tax</option>
+              </select>
+            </label>
+            <label>Rate %<input type="number" min="0" step="any" inputmode="decimal" data-bind="wht.rate"></label>
+          </div>
+          <p class="hint" data-show="wht">Companies often cut 2% (PPh 23) or 2.5% (PPh 21) from your fee and pay it to the tax office for you. This line shows that cut, so the client knows the exact amount to transfer. Not sure? Ask the client's finance team.</p>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>How to pay</legend>
+          <div class="grid-2">
+            <label>Bank<input data-bind="pay.bank" list="bank-list" placeholder="BCA"></label>
+            <label>Account number<input data-bind="pay.accNo" inputmode="numeric" placeholder="1234567890"></label>
+            <label>Account name (a.n.)<input data-bind="pay.accName" placeholder="Jonathan Efraim"></label>
+            <label>E-wallet (optional)<input data-bind="pay.ewallet" placeholder="GoPay / DANA / OVO 0812..."></label>
+          </div>
+          <label>Payment link (optional)<input type="url" data-bind="pay.link" placeholder="PayPal, Wise, Ko-fi or other link"></label>
+          <datalist id="bank-list">
+            <option>BCA</option><option>Mandiri</option><option>BNI</option><option>BRI</option><option>BSI</option>
+            <option>CIMB Niaga</option><option>Permata</option><option>Bank Jago</option><option>SeaBank</option><option>blu by BCA Digital</option><option>Jenius (SMBC Indonesia)</option>
+          </datalist>
+          <div class="img-row">
+            <div class="img-drop img-drop-sq" data-img="pay.qris">
+              <img alt="" hidden>
+              <span>+ QRIS</span>
+              <input type="file" accept="image/*" aria-label="Upload QRIS code">
+              <button type="button" class="img-remove" aria-label="Remove QRIS" hidden>×</button>
+            </div>
+            <p class="hint grow">Add your QRIS code picture so clients can scan and pay from any bank or e-wallet.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Notes &amp; terms</legend>
+          <label>Note to client<textarea rows="2" data-bind="notes" placeholder="Thank you for working with me!"></textarea></label>
+          <label>Terms<textarea rows="5" data-bind="terms_text" id="terms-text"></textarea></label>
+          <p class="hint">Tap to add a common term:</p>
+          <div class="chips" id="term-chips"></div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Signature</legend>
+          <div class="sig-wrap">
+            <canvas id="sig-pad" width="600" height="200" aria-label="Draw your signature"></canvas>
+            <img id="sig-img" alt="Signature" hidden>
+          </div>
+          <div class="item-add">
+            <button type="button" class="inv-btn" data-action="sig-clear">Clear</button>
+            <label class="inv-btn file-btn">Upload picture<input type="file" accept="image/*" id="sig-file"></label>
+          </div>
+          <label>Name under signature<input data-bind="signName" placeholder="Jonathan Efraim"></label>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Design</legend>
+          <div class="seg" data-seg="template">
+            <button type="button" data-value="minimal">Minimal</button>
+            <button type="button" data-value="studio">Studio</button>
+            <button type="button" data-value="classic">Classic</button>
+          </div>
+          <p class="hint">Accent color</p>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+
+        <fieldset class="inv-card">
+          <legend>Saved on this device</legend>
+          <div id="saved-list"></div>
+          <div class="item-add">
+            <button type="button" class="inv-btn" data-action="backup">Backup to file</button>
+            <label class="inv-btn file-btn">Restore backup<input type="file" accept=".json,application/json" id="restore-file"></label>
+          </div>
+          <p class="hint">Your invoices are stored only in this browser. Make a backup file once in a while, or before you clear your browser data.</p>
+        </fieldset>
+      </form>
+
+      <!-- ================= PREVIEW ================= -->
+      <div class="inv-preview" id="inv-preview">
+        <div class="paper-fit" id="paper-fit">
+          <article class="paper" id="paper"></article>
+        </div>
+      </div>
+    </div>
+
+    <section class="section inv-faq">
+      <div class="container">
+        <div class="section-head"><h2>Good to know</h2></div>
+        <div class="faq">
+          <details><summary>How do I save the PDF on my phone?</summary>
+            <p>Tap "Download PDF". On iPhone choose the share icon, then "Save to Files". On Android choose "Save as PDF" as the printer, then tap the download button.</p></details>
+          <details><summary>Is my data safe?</summary>
+            <p>Yes. Nothing is uploaded. Your details, clients and invoices are saved only in this browser on this device.</p></details>
+          <details><summary>Invoice or quotation?</summary>
+            <p>Send a quotation (penawaran harga) before the project so the client can approve the price. Send an invoice (tagihan) when it is time to get paid. You can turn a saved quotation into an invoice with one tap.</p></details>
+          <details><summary>Should I add PPN?</summary>
+            <p>Only if you are registered as a PKP (Pengusaha Kena Pajak). Most freelancers are not, so leave it off. If a company client withholds PPh 21 or PPh 23, turn on "Client withholds tax" so the amount to transfer is correct. This tool is not tax advice.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer id="site-footer"></footer>
+</body>
+</html>
