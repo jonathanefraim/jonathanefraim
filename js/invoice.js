@@ -32,6 +32,15 @@ const INV_TERMS = [
   "This quotation is valid for 14 days."
 ];
 
+const INV_TAX_PRESETS = [
+  { name: "PPN", rate: 11, mode: "add" },
+  { name: "PPN", rate: 12, mode: "add" },
+  { name: "PPh 23", rate: 2, mode: "deduct" },
+  { name: "PPh 21", rate: 2.5, mode: "deduct" },
+  { name: "PPh Final", rate: 0.5, mode: "deduct" },
+  { name: "Tax", rate: "", mode: "add" }
+];
+
 const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4f8a"];
 
 (function () {
@@ -58,27 +67,40 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
   const blankMe = () => ({
     from: { logo: "", name: "", role: "", email: "", phone: "", social: "", npwp: "", address: "" },
     pay: { bank: "", accNo: "", accName: "", ewallet: "", link: "", qris: "" },
-    signName: "", signature: "", template: "minimal", accent: INV_COLORS[0], currency: "IDR",
+    signName: "", marks: [], template: "minimal", accent: INV_COLORS[0],
     terms_text: INV_TERMS.slice(0, 3).join("\n")
   });
 
   function blankInvoice(type = "invoice") {
     const me = Object.assign(blankMe(), store.get(KEY_ME, {}));
     return {
-      id: uid(), docType: type, number: nextNumber(type), currency: me.currency,
+      id: uid(), docType: type, number: nextNumber(type),
       issueDate: today(), terms: type === "quotation" ? "14" : "7", dueDate: "", status: "unpaid",
-      from: me.from, pay: me.pay, signName: me.signName, signature: me.signature,
+      from: me.from, pay: me.pay, signName: me.signName, marks: me.marks || [],
       template: me.template, accent: me.accent, terms_text: me.terms_text,
       to: { name: "", pic: "", email: "", phone: "", address: "" },
       project: { title: "", date: "", ref: "" },
       items: [{ desc: "", details: "", qty: 1, unit: "project", rate: "" }],
       discount: { type: "pct", value: "" }, dp: { type: "pct", value: "" },
-      tax: { on: false, name: "PPN", rate: 11 }, wht: { on: false, name: "PPh 23", rate: 2 },
+      taxes: [],
       notes: "Thank you for working with me!"
     };
   }
 
-  let S = store.get(KEY_DRAFT, null) || blankInvoice();
+  /* Upgrade invoices saved by the first version */
+  function upgrade(x) {
+    if (!x) return x;
+    if (!x.taxes) {
+      x.taxes = [];
+      if (x.tax && x.tax.on) x.taxes.push({ name: x.tax.name, rate: x.tax.rate, mode: "add" });
+      if (x.wht && x.wht.on) x.taxes.push({ name: x.wht.name, rate: x.wht.rate, mode: "deduct" });
+    }
+    if (!x.marks) x.marks = x.signature ? [{ id: uid(), kind: "signature", img: x.signature, x: null, y: null, w: 180 }] : [];
+    delete x.tax; delete x.wht; delete x.signature; delete x.currency;
+    return x;
+  }
+
+  let S = upgrade(store.get(KEY_DRAFT, null)) || blankInvoice();
   const state = () => S;
 
   /* ---------- helpers ---------- */
@@ -88,8 +110,7 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
   const getPath = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
   function setPath(o, p, v) { const ks = p.split("."); const last = ks.pop(); ks.reduce((a, k) => (a[k] ??= {}), o)[last] = v; }
 
-  function money(v, cur = S.currency) {
-    if (cur === "USD") return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function money(v) {
     return "Rp" + Math.round(v).toLocaleString("id-ID");
   }
   function fmtDate(iso) {
@@ -121,29 +142,20 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     while (n > 0 && i < scales.length) { const c = n % 1000; if (c) out.unshift(under1000(c) + scales[i]); n = Math.floor(n / 1000); i++; }
     return out.join(" ");
   }
-  function amountWords(v) {
-    if (S.currency === "USD") {
-      const d = Math.floor(v), c = Math.round((v - d) * 100);
-      let s = words(d) + (d === 1 ? " US dollar" : " US dollars");
-      if (c) s += " and " + words(c) + (c === 1 ? " cent" : " cents");
-      return s;
-    }
-    return words(Math.round(v)) + " rupiah";
-  }
+  const amountWords = v => words(Math.round(v)) + " rupiah";
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
   function totals(S = state()) {
     const sub = S.items.reduce((t, i) => t + num(i.qty) * num(i.rate), 0);
     const disc = Math.min(sub, S.discount.type === "pct" ? sub * num(S.discount.value) / 100 : num(S.discount.value));
     const base = sub - disc;
-    const tax = S.tax.on ? base * num(S.tax.rate) / 100 : 0;
-    const wht = S.wht.on ? base * num(S.wht.rate) / 100 : 0;
-    const total = base + tax - wht;
+    const taxLines = (S.taxes || []).filter(x => num(x.rate)).map(x => ({ ...x, amount: base * num(x.rate) / 100 }));
+    const total = base + taxLines.reduce((t, x) => t + (x.mode === "deduct" ? -x.amount : x.amount), 0);
     let dp = S.dp.type === "pct" ? total * num(S.dp.value) / 100 : num(S.dp.value);
     dp = Math.min(dp, total);
     const isInv = S.docType === "invoice";
     const paid = !isInv ? 0 : S.status === "paid" ? total : S.status === "dp" ? dp : 0;
-    return { sub, disc, base, tax, wht, total, dp, paid, due: total - paid };
+    return { sub, disc, base, taxLines, total, dp, paid, due: total - paid };
   }
 
   /* ---------- preview ---------- */
@@ -165,13 +177,16 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
         <td class="p-r">${esc(i.qty)} ${esc(i.unit)}</td>
         <td class="p-r">${money(num(i.rate))}</td>
         <td class="p-r">${money(num(i.qty) * num(i.rate))}</td>
-      </tr>`).join("") || `<tr><td></td><td class="p-empty" colspan="4">Add your services on the left</td></tr>`;
+      </tr>`).join("") || `<tr><td></td><td class="p-empty" colspan="4">Add your services in the form</td></tr>`;
 
     const line = (label, value, cls = "") => `<div class="p-tl ${cls}"><span>${label}</span><span>${value}</span></div>`;
     let sums = line("Subtotal", money(t.sub));
     if (t.disc) sums += line(`Discount${S.discount.type === "pct" ? " " + num(S.discount.value) + "%" : ""}`, "−" + money(t.disc));
-    if (S.tax.on) sums += line(`${esc(S.tax.name || "Tax")} ${num(S.tax.rate)}%`, money(t.tax));
-    if (S.wht.on) sums += line(`${esc(S.wht.name)} ${num(S.wht.rate)}% (withheld by client)`, "−" + money(t.wht));
+    t.taxLines.forEach(x => {
+      sums += x.mode === "deduct"
+        ? line(`${esc(x.name || "Tax")} ${num(x.rate)}% (withheld by client)`, "−" + money(x.amount))
+        : line(`${esc(x.name || "Tax")} ${num(x.rate)}%`, money(x.amount));
+    });
     sums += line("Total", money(t.total), "p-total");
     const dpPct = S.dp.type === "pct" ? ` (${num(S.dp.value)}%)` : "";
     if (isInv && S.status === "paid") {
@@ -203,7 +218,7 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
         <div class="p-brand">
           ${f.logo ? `<img class="p-logo" src="${f.logo}" alt="">` : ""}
           <div>
-            <div class="p-name">${esc(f.name) || "Your name"}</div>
+            <div class="p-name">${esc(f.name) || `<span class="p-ph">Your name or company</span>`}</div>
             ${fromLines.map(l => `<div class="p-meta">${esc(l)}</div>`).join("")}
           </div>
         </div>
@@ -216,7 +231,7 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
       <section class="p-info">
         <div>
           <div class="p-label">${isInv ? "Bill to" : "Prepared for"}</div>
-          <div class="p-client">${esc(c.name) || "Client name"}</div>
+          <div class="p-client">${esc(c.name) || `<span class="p-ph">Client name</span>`}</div>
           ${toLines.map(l => `<div class="p-meta">${esc(l)}</div>`).join("")}
         </div>
         <div class="p-dates">
@@ -247,14 +262,16 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
           </div>
         </div>
         <div class="p-sign">
-          ${S.signature ? `<img src="${S.signature}" alt="">` : `<div class="p-sign-space"></div>`}
-          <div class="p-sign-name">${esc(S.signName || f.name)}</div>
+          <div class="p-sign-space"></div>
+          <div class="p-sign-name">${esc(S.signName || f.name) || "&nbsp;"}</div>
         </div>
       </section>
 
       ${S.notes ? `<p class="p-notes">${nl(S.notes)}</p>` : ""}
       ${termsList.length ? `<section class="p-terms"><div class="p-label">Terms</div><ol>${termsList.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>` : ""}
+      ${(S.marks || []).map(m => `<img class="p-mark" data-mark-id="${m.id}" src="${m.img}" alt="" draggable="false">`).join("")}
     `;
+    placeMarks();
     fitPaper();
   }
 
@@ -267,6 +284,141 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     fit.style.height = paper.offsetHeight * scale + "px";
   }
 
+  /* ---------- signature & stamp: free placement ---------- */
+  function autoPos(m, img) {
+    // default: sit on the signature line; a stamp overlaps it slightly to the left
+    const sign = $("#paper .p-sign"), paper = $("#paper");
+    if (!sign) return { x: 560, y: 900 };
+    let x = 0, y = 0, el = sign;
+    while (el && el !== paper) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : (m.h || 1) / (m.wNat || 1);
+    const h = m.w * ratio;
+    if (m.kind === "stamp") return { x: x - m.w * 0.35, y: y + 40 - h / 2 };
+    return { x: x + (sign.offsetWidth - m.w) / 2, y: y + 66 - h };
+  }
+  function placeMarks() {
+    (S.marks || []).forEach((m, i) => {
+      const img = $(`#paper [data-mark-id="${m.id}"]`); if (!img) return;
+      img.style.width = m.w + "px";
+      const put = () => { const pos = m.x == null ? autoPos(m, img) : m; img.style.left = pos.x + "px"; img.style.top = pos.y + "px"; };
+      put();
+      if (!img.complete) img.onload = put;
+    });
+  }
+  let drag = null;
+  $("#paper").addEventListener("pointerdown", e => {
+    const img = e.target.closest(".p-mark"); if (!img) return;
+    e.preventDefault();
+    const m = S.marks.find(x => x.id === img.dataset.markId); if (!m) return;
+    const scale = $("#paper").getBoundingClientRect().width / 794;
+    drag = { m, img, scale, sx: e.clientX, sy: e.clientY, ox: parseFloat(img.style.left), oy: parseFloat(img.style.top) };
+    img.setPointerCapture(e.pointerId); img.classList.add("dragging");
+  });
+  $("#paper").addEventListener("pointermove", e => {
+    if (!drag) return;
+    const paper = $("#paper");
+    const x = Math.max(-20, Math.min(794 - 20, drag.ox + (e.clientX - drag.sx) / drag.scale));
+    const y = Math.max(-20, Math.min(paper.offsetHeight - 20, drag.oy + (e.clientY - drag.sy) / drag.scale));
+    drag.img.style.left = x + "px"; drag.img.style.top = y + "px";
+    drag.m.x = x; drag.m.y = y;
+  });
+  const endDrag = () => { if (!drag) return; drag.img.classList.remove("dragging"); drag = null; changed(); };
+  $("#paper").addEventListener("pointerup", endDrag);
+  $("#paper").addEventListener("pointercancel", endDrag);
+
+  function renderMarks() {
+    $("#marks").innerHTML = (S.marks || []).map(m => `
+      <div class="mark" data-id="${m.id}">
+        <img src="${m.img}" alt="">
+        <div class="grow">
+          <strong>${m.kind === "stamp" ? "Stamp" : "Signature"}</strong>
+          <label>Size<input type="range" min="60" max="360" step="2" value="${m.w}" data-mark-size></label>
+          <span class="mark-btns">
+            <button type="button" data-mark-act="reset">Reset position</button>
+            <button type="button" data-mark-act="remove">Remove</button>
+          </span>
+        </div>
+      </div>`).join("");
+  }
+  $("#marks").addEventListener("input", e => {
+    if (!e.target.matches("[data-mark-size]")) return;
+    const m = S.marks.find(x => x.id === e.target.closest(".mark").dataset.id);
+    m.w = +e.target.value; placeMarks();
+    clearTimeout(saveTimer); saveTimer = setTimeout(saveDraft, 300);
+  });
+  $("#marks").addEventListener("click", e => {
+    const b = e.target.closest("[data-mark-act]"); if (!b) return;
+    const id = b.closest(".mark").dataset.id;
+    if (b.dataset.markAct === "remove") S.marks = S.marks.filter(x => x.id !== id);
+    else { const m = S.marks.find(x => x.id === id); m.x = m.y = null; }
+    renderMarks(); changed();
+  });
+  $$("[data-mark]").forEach(input => input.addEventListener("change", e => {
+    const file = e.target.files[0]; if (!file) return;
+    const kind = input.dataset.mark;
+    importMark(file, $("#mark-clean").checked, (url, wNat, h) => {
+      S.marks = S.marks || [];
+      S.marks.push({ id: uid(), kind, img: url, x: null, y: null, w: kind === "stamp" ? 130 : 180, wNat, h });
+      renderMarks(); changed();
+      toast("Added. Drag it on the preview to move it.");
+    });
+    e.target.value = "";
+  }));
+  function importMark(file, clean, cb) {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, 700 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+        const c = cv.getContext("2d");
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        if (clean) {
+          // make light paper transparent, keep the ink
+          const d = c.getImageData(0, 0, cv.width, cv.height), px = d.data;
+          for (let i = 0; i < px.length; i += 4) {
+            const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+            if (lum > 200) px[i + 3] = 0;
+            else if (lum > 150) px[i + 3] = Math.round(px[i + 3] * (200 - lum) / 50);
+          }
+          c.putImageData(d, 0, 0);
+        }
+        cb(cv.toDataURL("image/png"), cv.width, cv.height);
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- taxes ---------- */
+  function renderTaxes() {
+    $("#taxes").innerHTML = (S.taxes || []).map((x, n) => `
+      <div class="tax-row" data-n="${n}">
+        <input data-tf="name" value="${esc(x.name)}" placeholder="Tax name" aria-label="Tax name">
+        <span class="tax-rate"><input type="number" min="0" step="any" inputmode="decimal" data-tf="rate" value="${esc(x.rate)}" placeholder="0" aria-label="Rate"><span>%</span></span>
+        <select data-tf="mode" aria-label="Add or deduct"><option value="add"${x.mode === "add" ? " selected" : ""}>Add</option><option value="deduct"${x.mode === "deduct" ? " selected" : ""}>Deduct</option></select>
+        <button type="button" class="item-del" data-tax-del="${n}" aria-label="Remove tax">×</button>
+      </div>`).join("");
+  }
+  $("#tax-chips").innerHTML = INV_TAX_PRESETS.map((t, i) => `<button type="button" data-tax-add="${i}">+ ${t.rate === "" ? "Other tax" : `${t.name} ${String(t.rate).replace(".", ",")}%`}</button>`).join("");
+  $("#tax-chips").addEventListener("click", e => {
+    const b = e.target.closest("[data-tax-add]"); if (!b) return;
+    S.taxes = S.taxes || [];
+    S.taxes.push({ ...INV_TAX_PRESETS[+b.dataset.taxAdd] });
+    renderTaxes(); changed();
+    if (INV_TAX_PRESETS[+b.dataset.taxAdd].rate === "") $$("#taxes .tax-row").pop().querySelector('[data-tf="rate"]').focus();
+  });
+  $("#taxes").addEventListener("input", e => {
+    const f = e.target.dataset.tf; if (!f) return;
+    S.taxes[+e.target.closest(".tax-row").dataset.n][f] = e.target.value;
+    changed();
+  });
+  $("#taxes").addEventListener("click", e => {
+    const b = e.target.closest("[data-tax-del]"); if (!b) return;
+    S.taxes.splice(+b.dataset.taxDel, 1); renderTaxes(); changed();
+  });
+
   /* ---------- form ---------- */
   function fillForm() {
     $$("[data-bind]").forEach(el => {
@@ -276,7 +428,8 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     $$("[data-seg]").forEach(seg => $$("button", seg).forEach(b => b.setAttribute("aria-pressed", b.dataset.value === S[seg.dataset.seg])));
     $$("[data-img]").forEach(box => showImg(box, getPath(S, box.dataset.img)));
     $$("#swatches button").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === S.accent));
-    sigShow();
+    renderMarks();
+    renderTaxes();
     renderItems();
     toggles();
   }
@@ -285,7 +438,7 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     const isInv = S.docType === "invoice";
     $$("[data-show]").forEach(el => {
       const k = el.dataset.show;
-      el.hidden = k === "tax" ? !S.tax.on : k === "wht" ? !S.wht.on : k === "custom-due" ? S.terms !== "custom" : k === "invoice-only" ? !isInv : false;
+      el.hidden = k === "custom-due" ? S.terms !== "custom" : k === "invoice-only" ? !isInv : false;
     });
     $("[data-due-label]").textContent = isInv ? "Due" : "Valid for";
   }
@@ -318,7 +471,7 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
   function saveDraft() {
     store.set(KEY_DRAFT, S);
     // remember "my details" for the next invoice
-    store.set(KEY_ME, { from: S.from, pay: S.pay, signName: S.signName, signature: S.signature, template: S.template, accent: S.accent, currency: S.currency, terms_text: S.terms_text });
+    store.set(KEY_ME, { from: S.from, pay: S.pay, signName: S.signName, marks: S.marks, template: S.template, accent: S.accent, terms_text: S.terms_text });
   }
 
   const form = $("#inv-form");
@@ -336,7 +489,6 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
       changed();
     }
   });
-  form.addEventListener("change", e => { if (e.target.dataset.bind === "currency") changed(true); });
 
   form.addEventListener("click", e => {
     const segBtn = e.target.closest("[data-seg] button");
@@ -423,38 +575,13 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     $(".img-remove", box).addEventListener("click", () => { setPath(S, box.dataset.img, ""); showImg(box, ""); changed(); });
   });
 
-  /* ---------- signature pad ---------- */
-  const pad = $("#sig-pad"), ctx = pad.getContext("2d");
-  let drawing = false, dirty = false;
-  function sigShow() {
-    ctx.clearRect(0, 0, pad.width, pad.height);
-    $("#sig-img").hidden = !S.signature;
-    pad.hidden = !!S.signature;
-    if (S.signature) $("#sig-img").src = S.signature;
-  }
-  const pos = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
-  pad.addEventListener("pointerdown", e => { drawing = true; pad.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...pos(e)); });
-  pad.addEventListener("pointermove", e => {
-    if (!drawing) return;
-    ctx.lineWidth = 3.5; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111";
-    ctx.lineTo(...pos(e)); ctx.stroke(); dirty = true;
-  });
-  const endDraw = () => { if (!drawing) return; drawing = false; if (dirty) { S.signature = pad.toDataURL("image/png"); dirty = false; changed(); } };
-  pad.addEventListener("pointerup", endDraw);
-  pad.addEventListener("pointercancel", endDraw);
-  $("#sig-file").addEventListener("change", e => {
-    const f = e.target.files[0]; if (!f) return;
-    resizeImage(f, 600, url => { S.signature = url; sigShow(); changed(); });
-    e.target.value = "";
-  });
-
   /* ---------- saved invoices ---------- */
   function renderSaved() {
     const list = store.get(KEY_LIST, []);
     refreshClientList();
     if (!list.length) { $("#saved-list").innerHTML = `<p class="hint">Nothing saved yet. Tap "Save" at the top.</p>`; return; }
     $("#saved-list").innerHTML = `<ul class="saved">${list.map(i => {
-      const tot = money(totals(i).total, i.currency);
+      const tot = money(totals(upgrade(i)).total);
       const badge = i.docType === "quotation" ? "Quote" : i.status === "paid" ? "Paid" : i.status === "dp" ? "DP" : "Unpaid";
       return `<li data-id="${i.id}">
         <button type="button" class="saved-open" data-act="open">
@@ -476,9 +603,9 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
     const list = store.get(KEY_LIST, []);
     const inv = list.find(i => i.id === id); if (!inv) return;
     const act = b.dataset.act;
-    if (act === "open") { S = JSON.parse(JSON.stringify(inv)); toast("Opened " + inv.number); }
+    if (act === "open") { S = upgrade(JSON.parse(JSON.stringify(inv))); toast("Opened " + inv.number); }
     if (act === "copy" || act === "convert") {
-      S = JSON.parse(JSON.stringify(inv));
+      S = upgrade(JSON.parse(JSON.stringify(inv)));
       S.id = uid(); S.issueDate = today(); S.status = "unpaid";
       if (act === "convert") { S.docType = "invoice"; S.terms = "7"; S.terms_text = S.terms_text.split("\n").filter(t => !/quotation is valid/i.test(t)).join("\n"); }
       S.number = nextNumber(S.docType);
@@ -568,7 +695,6 @@ const INV_COLORS = ["#1a1a18", "#b08d57", "#9c3d2e", "#2f5d50", "#2b4c7e", "#6b4
       changed(true);
       $$("#items .item").pop().querySelector("input").focus();
     }
-    if (a.dataset.action === "sig-clear") { S.signature = ""; sigShow(); changed(); }
     if (a.dataset.action === "backup") {
       const data = { saved: store.get(KEY_LIST, []), me: store.get(KEY_ME, {}), counter: store.get(KEY_COUNT, 0), draft: S };
       const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));

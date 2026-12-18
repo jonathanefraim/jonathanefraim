@@ -141,7 +141,7 @@ const TOOLS = [
     id: "invoice-maker",
     featured: true,
     name: "Invoice Maker",
-    description: "Free invoices and quotations for creators in Indonesia. IDR or USD, PPh and DP, bank, e-wallet and QRIS, PDF and WhatsApp.",
+    description: "Free invoices and quotations for creators in Indonesia. Rupiah, any PPN or PPh rate, DP, QRIS, signature and stamp, PDF and WhatsApp.",
     image: "assets/images/tools/invoice-maker.webp",
     imageSmall: "assets/images/tools/invoice-maker-sm.webp",
     url: "tools/invoice.html"

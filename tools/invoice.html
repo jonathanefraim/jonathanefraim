@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Invoice Maker for Creators &amp; Freelancers | Jojo Jeje</title>
-  <meta name="description" content="Free invoice and quotation maker for filmmakers, content creators and freelancers in Indonesia. IDR or USD, PPN and PPh, down payment, bank and e-wallet details, WhatsApp share and PDF download.">
+  <meta name="description" content="Free invoice and quotation maker for filmmakers, content creators and freelancers in Indonesia. Rupiah, PPN and PPh, down payment, bank and e-wallet details, WhatsApp share and PDF download.">
   <meta name="theme-color" content="#0f0f0e">
   <link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,9 +54,6 @@
           </div>
           <div class="grid-2">
             <label>Number<input data-bind="number" placeholder="INV/2026/12/001"></label>
-            <label>Currency
-              <select data-bind="currency"><option value="IDR">IDR (Rp)</option><option value="USD">USD ($)</option></select>
-            </label>
             <label>Issue date<input type="date" data-bind="issueDate"></label>
             <label><span data-due-label>Due</span>
               <select data-bind="terms">
@@ -89,17 +86,17 @@
               <button type="button" class="img-remove" aria-label="Remove logo" hidden>×</button>
             </div>
             <div class="grow">
-              <label>Name or studio<input data-bind="from.name" placeholder="Jojo Jeje Films"></label>
-              <label>What you do<input data-bind="from.role" placeholder="Videographer & Editor"></label>
+              <label>Name or company<input data-bind="from.name" placeholder="Your name, studio, CV or PT"></label>
+              <label>What you do<input data-bind="from.role" placeholder="e.g. Videographer & Editor (optional)"></label>
             </div>
           </div>
           <div class="grid-2">
             <label>Email<input type="email" data-bind="from.email" placeholder="you@email.com"></label>
-            <label>WhatsApp<input type="tel" data-bind="from.phone" placeholder="0812 3456 7890"></label>
-            <label>Instagram / TikTok / website<input data-bind="from.social" placeholder="@jonathan_efraim"></label>
+            <label>WhatsApp<input type="tel" data-bind="from.phone" placeholder="0812..."></label>
+            <label>Instagram / TikTok / website<input data-bind="from.social" placeholder="@yourname"></label>
             <label>NPWP (optional)<input data-bind="from.npwp" placeholder="00.000.000.0-000.000"></label>
           </div>
-          <label>Address<textarea rows="2" data-bind="from.address" placeholder="Jakarta, Indonesia"></textarea></label>
+          <label>Address<textarea rows="2" data-bind="from.address" placeholder="City, Indonesia"></textarea></label>
         </fieldset>
 
         <fieldset class="inv-card">
@@ -151,21 +148,13 @@
               </span>
             </label>
           </div>
-          <label class="check"><input type="checkbox" data-bind="tax.on"> Add tax (e.g. PPN)</label>
-          <div class="grid-2" data-show="tax">
-            <label>Tax name<input data-bind="tax.name" placeholder="PPN"></label>
-            <label>Rate %<input type="number" min="0" step="any" inputmode="decimal" data-bind="tax.rate"></label>
+          <div class="tax-head">
+            <span>Taxes</span>
+            <span class="hint">Type any rate, e.g. 2, 2.5, 3, 10 or 11</span>
           </div>
-          <label class="check"><input type="checkbox" data-bind="wht.on"> Client withholds tax (PPh 21 / PPh 23)</label>
-          <div class="grid-2" data-show="wht">
-            <label>Tax name
-              <select data-bind="wht.name">
-                <option>PPh 23</option><option>PPh 21</option><option>Withholding tax</option>
-              </select>
-            </label>
-            <label>Rate %<input type="number" min="0" step="any" inputmode="decimal" data-bind="wht.rate"></label>
-          </div>
-          <p class="hint" data-show="wht">Companies often cut 2% (PPh 23) or 2.5% (PPh 21) from your fee and pay it to the tax office for you. This line shows that cut, so the client knows the exact amount to transfer. Not sure? Ask the client's finance team.</p>
+          <div id="taxes"></div>
+          <div class="chips" id="tax-chips"></div>
+          <p class="hint"><strong>Add</strong> = the client pays it on top (like PPN). <strong>Deduct</strong> = the client cuts it from your fee and pays it to the tax office (like PPh 21 / PPh 23). Not sure? Ask the client's finance team.</p>
         </fieldset>
 
         <fieldset class="inv-card">
@@ -173,7 +162,7 @@
           <div class="grid-2">
             <label>Bank<input data-bind="pay.bank" list="bank-list" placeholder="BCA"></label>
             <label>Account number<input data-bind="pay.accNo" inputmode="numeric" placeholder="1234567890"></label>
-            <label>Account name (a.n.)<input data-bind="pay.accName" placeholder="Jonathan Efraim"></label>
+            <label>Account name (a.n.)<input data-bind="pay.accName" placeholder="Name on the account"></label>
             <label>E-wallet (optional)<input data-bind="pay.ewallet" placeholder="GoPay / DANA / OVO 0812..."></label>
           </div>
           <label>Payment link (optional)<input type="url" data-bind="pay.link" placeholder="PayPal, Wise, Ko-fi or other link"></label>
@@ -201,16 +190,15 @@
         </fieldset>
 
         <fieldset class="inv-card">
-          <legend>Signature</legend>
-          <div class="sig-wrap">
-            <canvas id="sig-pad" width="600" height="200" aria-label="Draw your signature"></canvas>
-            <img id="sig-img" alt="Signature" hidden>
-          </div>
+          <legend>Signature &amp; stamp</legend>
+          <p class="hint">Import a photo or scan of your signature or company stamp (cap). Then drag it on the preview to place it anywhere, and set its size here.</p>
+          <label class="check"><input type="checkbox" id="mark-clean" checked> Remove white background</label>
           <div class="item-add">
-            <button type="button" class="inv-btn" data-action="sig-clear">Clear</button>
-            <label class="inv-btn file-btn">Upload picture<input type="file" accept="image/*" id="sig-file"></label>
+            <label class="inv-btn file-btn">+ Import signature<input type="file" accept="image/*" data-mark="signature"></label>
+            <label class="inv-btn file-btn">+ Import stamp<input type="file" accept="image/*" data-mark="stamp"></label>
           </div>
-          <label>Name under signature<input data-bind="signName" placeholder="Jonathan Efraim"></label>
+          <div id="marks"></div>
+          <label>Name under signature<input data-bind="signName" placeholder="Name and title, e.g. Budi, Director"></label>
         </fieldset>
 
         <fieldset class="inv-card">
@@ -254,7 +242,7 @@
           <details><summary>Invoice or quotation?</summary>
             <p>Send a quotation (penawaran harga) before the project so the client can approve the price. Send an invoice (tagihan) when it is time to get paid. You can turn a saved quotation into an invoice with one tap.</p></details>
           <details><summary>Should I add PPN?</summary>
-            <p>Only if you are registered as a PKP (Pengusaha Kena Pajak). Most freelancers are not, so leave it off. If a company client withholds PPh 21 or PPh 23, turn on "Client withholds tax" so the amount to transfer is correct. This tool is not tax advice.</p></details>
+            <p>Only if you are registered as a PKP (Pengusaha Kena Pajak). Most freelancers are not, so leave it off. If a company client withholds PPh 21 or PPh 23, add it as "Deduct" so the amount to transfer is correct. This tool is not tax advice.</p></details>
         </div>
       </div>
     </section>
