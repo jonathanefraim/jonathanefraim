@@ -322,3 +322,6 @@ html:not([data-currency]) .price-row[data-cur="USD"] { display: none; }
 .mini-steps li::marker { color: var(--accent); font-weight: 700; }
 .mini-steps strong { color: var(--text); font-weight: 600; }
 .product-extra:last-child { padding-bottom: var(--gap); }
+
+/* 15. No double-tap zoom on buttons (iPhone) */
+a, button, summary, .cur-toggle { touch-action: manipulation; }
