@@ -132,6 +132,9 @@ main { min-height: 60vh; }
   border: 1px dashed var(--line); border-radius: var(--radius);
   padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.875rem;
 }
+.story { max-width: 680px; display: grid; gap: 20px; font-size: 1.0625rem; line-height: 1.7; color: var(--muted); }
+.story p { margin: 0; }
+.story em { font-family: var(--font-serif); font-size: 1.2em; color: var(--text); }
 .subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .subnav a { border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font-size: 0.875rem; color: var(--muted); }
 .subnav a:hover { color: var(--text); border-color: var(--muted); }
