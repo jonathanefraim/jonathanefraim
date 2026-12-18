@@ -4,7 +4,7 @@
 
 const SITE = {
   name: "Jojo Jeje",
-  tagline: "iPhone filmmaking, Apple Log color grading and practical tools.",
+  tagline: "Great films don't start with big gear. They start with what's already in your pocket.",
   email: "", // e.g. "hello@example.com" (leave empty to hide)
   socials: [
     // { name: "Instagram", url: "https://instagram.com/yourname" },

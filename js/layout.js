@@ -41,11 +41,6 @@ const NAV = [
 
   const footer = document.getElementById("site-footer");
   if (footer) {
-    const socials = SITE.socials.map(s =>
-      `<li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>`
-    ).join("");
-    const email = SITE.email ? `<li><a href="mailto:${SITE.email}">${SITE.email}</a></li>` : "";
-
     footer.className = "site-footer";
     footer.innerHTML = `
       <div class="container">
@@ -55,9 +50,8 @@ const NAV = [
             <p style="margin-top:12px;max-width:340px">${SITE.tagline}</p>
           </div>
           <ul class="footer-links">${links}</ul>
-          <ul class="footer-links">${socials}${email}</ul>
         </div>
-        <p class="footer-bottom">© ${new Date().getFullYear()} ${SITE.name}. Made with an iPhone in Indonesia.</p>
+        <p class="footer-bottom">© ${new Date().getFullYear()} ${SITE.name}. Capture every moment, starting with the phone in your pocket.</p>
       </div>`;
   }
 })();
