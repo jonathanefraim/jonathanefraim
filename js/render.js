@@ -189,7 +189,7 @@
         <section class="product-extra">
           <h2>How to use</h2>
           <ol class="mini-steps">
-            <li><strong>Download</strong> the .cube file and save it to the Files app.</li>
+            <li><strong>Download</strong> the .cube file from the Google Drive link and save it to the Files app.</li>
             <li><strong>Open Blackmagic Camera</strong> and set Color Space to Apple Log - HDR.</li>
             <li><strong>Import the LUT</strong> in LUTs Manager and turn on Record LUT to Clip.</li>
             <li><strong>Record</strong> and your footage gets the retro film look.</li>

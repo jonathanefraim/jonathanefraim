@@ -121,7 +121,7 @@ const FAQ = [
   { q: "My iPhone is not a Pro model. Can I still use it?",
     a: "Sorry, no. The LUT is made for Apple Log footage only. On normal (non-Log) videos the colors will look wrong." },
   { q: "How do I get the file after I buy?",
-    a: "After payment on Trakteer or Ko-fi you get a download link for the .cube file. Save it to the Files app on your iPhone, then follow the setup guide." },
+    a: "Right after payment you get a Google Drive link with the .cube file and bonus files. Open it on your iPhone, download the .cube file to the Files app, then follow the setup guide." },
   { q: "Do I need the Blackmagic Camera app?",
     a: "It is the easiest way: it is free and lets you record with the look already applied. You can also add the LUT later in an editor like CapCut, DaVinci Resolve, Premiere Pro, Final Cut Pro or LumaFusion." },
   { q: "My video looks grey and flat. Is something wrong?",
