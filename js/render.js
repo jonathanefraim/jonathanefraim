@@ -46,7 +46,8 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-set-cur]");
     if (!b) return;
-    currency = b.dataset.setCur;
+    // Click on either side flips the currency (works like one on/off switch)
+    currency = currency === "IDR" ? "USD" : "IDR";
     localStorage.setItem("currency", currency);
     applyCurrency();
   });
